@@ -3,9 +3,41 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0A0A0A" />
-    <meta name="description" content="Moksh Manral — backend & full stack developer portfolio" />
+    <meta name="theme-color" content="#0b0b0c" />
+    <meta name="description" content="Moksh Manral — data engineering, backend & full stack developer portfolio" />
     <link rel="icon" type="image/png" href="/MS.png" sizes="any" />
+    <link rel="canonical" href="https://mokshportfolio.vercel.app/" />
+
+    <!-- Link previews (LinkedIn, WhatsApp, X, Slack…) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mokshportfolio.vercel.app/" />
+    <meta property="og:title" content="Moksh Manral — Aspiring Data Engineer" />
+    <meta property="og:description" content="Data engineering, backend and full-stack projects: ETL pipelines, FastAPI services and modern web apps." />
+    <meta property="og:image" content="https://mokshportfolio.vercel.app/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Moksh Manral — Aspiring Data Engineer" />
+    <meta name="twitter:description" content="Data engineering, backend and full-stack projects: ETL pipelines, FastAPI services and modern web apps." />
+    <meta name="twitter:image" content="https://mokshportfolio.vercel.app/og.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap"
+    />
+    <script>
+      // Apply saved / system theme before first paint to avoid a flash
+      (function () {
+        try {
+          var t = localStorage.getItem("theme");
+          if (t !== "light" && t !== "dark") {
+            t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+          }
+          document.documentElement.dataset.theme = t;
+        } catch (e) {}
+      })();
+    </script>
     <title>Moksh Manral</title>
   </head>
   <body>

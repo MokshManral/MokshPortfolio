@@ -1,22 +1,17 @@
-import React from 'react'
-import { timeline } from '../data'
+import { timeline } from "../data";
 
-const Education = () => {
-  return (
-    <div className="reveal">
-      <div className="timeline">
-        {timeline.map(t => (
-          <div className="tl-item" key={t.year}>
-            <span className="tl-year">{t.year}</span>
-            <div>
-              <div className="tl-role">{t.role}</div>
-              <div className="tl-co">{t.co}</div>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
+const Education = () => (
+  <ol className="edu stagger">
+    {timeline.map((t) => (
+      <li key={t.year + t.role}>
+        <span className="edu-year">{t.year}</span>
+        <div>
+          <div className="edu-role">{t.role}</div>
+          <div className="edu-co">{t.co}</div>
+        </div>
+      </li>
+    ))}
+  </ol>
+);
 
-export default Education
+export default Education;

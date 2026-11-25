@@ -1,51 +1,72 @@
-import './styles.css';
-import { useEffect, useRef, useState } from 'react';
-import Header from './components/Header';
-import Hero from './components/Hero';
-import Works from './components/Works';
-import About from './components/About';
-import Contact from './components/Contact';
-import Footer from './components/Footer';
-import TechStack from './components/TechStack.jsx';
+import "./styles.css";
+import { useEffect, useState } from "react";
+import { flushSync } from "react-dom";
+import Header from "./components/Header";
+import Hero from "./components/Hero";
+import About from "./components/About";
+import Works from "./components/Works";
+import TechStack from "./components/TechStack";
+import Journey from "./components/Journey";
+import LearningFeed from "./components/LearningFeed";
+import Now from "./components/Now";
+import Faq from "./components/Faq";
+import Contact from "./components/Contact";
+import Footer from "./components/Footer";
+import useRevealAnimation from "./hooks/useRevealAnimation";
+import useSmoothScroll from "./hooks/useSmoothScroll";
 
-import useCustomCursor from './hooks/UseCustomCursor.js';
-import useRevealAnimation from './hooks/useRevealAnimation.js';
-import Faq from './components/Faq.jsx';
-import LearningFeed from './components/LearningFeed.jsx';
-import Timeline from './components/Journey.jsx';
-import Interests from './components/Interests.jsx';
-import CurrentLearning from './components/CurrentLearning.jsx';
+const getInitialTheme = () => {
+  const saved = localStorage.getItem("theme");
+  if (saved === "light" || saved === "dark") return saved;
+  return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+};
 
 function App() {
-  const ringRef = useRef(null);
-  const dotRef = useRef(null);
-  const [theme, setTheme] = useState('dark');
+  const [theme, setTheme] = useState(getInitialTheme);
 
-  useCustomCursor(ringRef, dotRef)
-
+  useSmoothScroll();
   useRevealAnimation();
 
   useEffect(() => {
-    document.body.classList.toggle('theme-light', theme === 'light');
-    document.body.classList.toggle('theme-dark', theme === 'dark');
+    document.documentElement.dataset.theme = theme;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute(
+      "content",
+      theme === "dark" ? "#0b0b0c" : "#fafaf8"
+    );
+    localStorage.setItem("theme", theme);
   }, [theme]);
+
+  const toggleTheme = () => {
+    const next = theme === "dark" ? "light" : "dark";
+    const apply = () => {
+      flushSync(() => setTheme(next));
+      document.documentElement.dataset.theme = next;
+    };
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (document.startViewTransition && !reduce) document.startViewTransition(apply);
+    else apply();
+  };
 
   return (
     <>
-      <div ref={ringRef} className="cursor-ring"></div>
-      <div ref={dotRef} className="cursor-dot"></div>
-
-      <Header theme={theme} setTheme={setTheme} />
-      <Hero />
-      <About />
-      <Timeline />
-      <Works />
-      <TechStack />
-      <LearningFeed />
-      <Interests />
-      <CurrentLearning/>
-      <Faq />
-      <Contact />
+      <div className="bg" aria-hidden="true">
+        <div className="bg-grid" />
+        <div className="bg-glow bg-glow--a" />
+        <div className="bg-glow bg-glow--b" />
+        <div className="bg-noise" />
+      </div>
+      <Header theme={theme} onToggleTheme={toggleTheme} />
+      <main>
+        <Hero />
+        <About />
+        <Works />
+        <TechStack />
+        <Journey />
+        <LearningFeed />
+        <Now />
+        <Faq />
+        <Contact />
+      </main>
       <Footer />
     </>
   );

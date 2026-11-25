@@ -1,9 +1,11 @@
 export const headerData = {
   logo: "Moksh Manral",
   badge: "Open to Opportunities",
+  resume: "/Resume.pdf",
   links: [
     { id: "about", label: "About" },
-    { id: "work", label: "Projects" },
+    { id: "work", label: "Work" },
+    { id: "stack", label: "Stack" },
     { id: "contact", label: "Contact" },
   ],
 };
@@ -22,12 +24,12 @@ export const heroData = {
 
   buttons: [
     {
-      label: "View My Work →",
+      label: "View my work",
       target: "work",
       className: "btn-primary",
     },
     {
-      label: "Get In Touch ↗",
+      label: "Get in touch",
       target: "contact",
       className: "btn-ghost",
     },
@@ -140,6 +142,7 @@ export const projects = [
     tag: "Data Engineering",
     year: "2026",
     link: "https://github.com/MokshManral/ShopFlow",
+    image: "/projects/shopflow.jpg",
   },
   {
     title: "TailorCV",
@@ -148,6 +151,7 @@ export const projects = [
     tag: "AI Full Stack Product",
     year: "2026",
     link: "https://tailor-cv-jet.vercel.app/",
+    image: "/projects/tailorcv.jpg",
   },
   {
     title: "EcoCycle",
@@ -156,6 +160,7 @@ export const projects = [
     tag: "Sustainability Platform",
     year: "2026",
     link: "https://main.d1cxpw7q8iu6oo.amplifyapp.com/",
+    image: "/projects/ecocycle.jpg",
   },
   {
     title: "SupportSphere",
@@ -170,7 +175,8 @@ export const projects = [
     ],
     tag: "Full Stack Product",
     year: "2026",
-    link: "https://support-sphere-wine.vercel.app/                                           ",
+    link: "https://support-sphere-wine.vercel.app/",
+    image: "/projects/supportsphere.jpg",
   },
 ];
 
@@ -237,7 +243,7 @@ export const funFacts = [
 ];
 
 export const contactData = {
-  title: "Let's Connect",
+  title: "Let's connect",
 
   heading: {
     line1: "Let's build",
@@ -258,6 +264,10 @@ export const contactData = {
     {
       label: "linkedin.com/in/mokshsingh",
       href: "https://www.linkedin.com/in/mokshsingh/",
+    },
+    {
+      label: "Download resume (PDF)",
+      href: "/Resume.pdf",
     },
   ],
 };

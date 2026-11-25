@@ -1,29 +1,20 @@
-import React from "react";
-import "../styles.css";
+import Section from "./Section";
 import { faqData } from "../data";
 
-const Faq = () => {
-  return (
-    <div className="shell">
-      <section id="faq">
-          <div className="sec-head">
-            <span className="sec-label reveal">FAQs</span>
-          </div>
-
-          <div className="reveal">
-            {faqData.map((faq) => (
-              <details
-                className="faq-item"
-                key={faq.question}
-              >
-                <summary>{faq.question}</summary>
-                <p>{faq.answer}</p>
-              </details>
-            ))}
-          </div>
-      </section>
+const Faq = () => (
+  <Section id="faq" index="07" label="FAQ">
+    <div className="faq stagger">
+      {faqData.map((faq) => (
+        <details className="faq-item" key={faq.question} name="faq">
+          <summary>
+            {faq.question}
+            <span className="faq-icon" aria-hidden="true" />
+          </summary>
+          <p>{faq.answer}</p>
+        </details>
+      ))}
     </div>
-  );
-};
+  </Section>
+);
 
 export default Faq;

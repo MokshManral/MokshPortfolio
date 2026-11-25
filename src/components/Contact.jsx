@@ -1,47 +1,51 @@
-import "../styles.css";
+import { FiArrowUpRight } from "react-icons/fi";
+import Section from "./Section";
 import { contactData } from "../data";
 
+const kindOf = (href) => {
+  if (href.startsWith("mailto:")) return "Email";
+  if (href.endsWith(".pdf")) return "Resume";
+  if (href.includes("github")) return "GitHub";
+  if (href.includes("linkedin")) return "LinkedIn";
+  return "Link";
+};
+
 const Contact = () => {
+  const { heading, links } = contactData;
+
   return (
-    <div className="shell">
-      <section id="contact">
-        <div className="sec-head reveal">
-          <span className="sec-label">{contactData.title}</span>
-          <span className="sec-line" />
-        </div>
+    <Section id="contact" index="08" label={contactData.title} className="contact">
+      <h2 className="contact-heading">
+        <span className="mask-line">
+          <span>
+            {heading.line1} {heading.highlight}
+          </span>
+        </span>
+        <span className="mask-line">
+          <span>
+            {heading.line2} <span className="accent-text">{heading.line3}</span>
+          </span>
+        </span>
+      </h2>
 
-        <div className="contact-card reveal">
-          <div className="contact-inner">
-            <div className="contact-copy">
-              <p className="contact-kicker">Available for opportunities</p>
-              <h2 className="contact-heading">
-                {contactData.heading.line1}
-                <br />
-                <span className="contact-highlight">{contactData.heading.highlight}</span>{" "}
-                {contactData.heading.line2}
-                <br />
-                <em>{contactData.heading.line3}</em>
-              </h2>
-            </div>
-
-            <div className="contact-links">
-              {contactData.links.map(({ label, href }) => (
-                <a
-                  key={label}
-                  className="contact-link"
-                  href={href}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <span className="contact-link-label">{label}</span>
-                  <span className="contact-link-arrow" aria-hidden="true">↗</span>
-                </a>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
+      <div className="contact-links stagger">
+        {links.map(({ label, href }) => (
+          <a
+            key={label}
+            className="contact-link"
+            href={href}
+            target={href.startsWith("mailto:") ? undefined : "_blank"}
+            rel="noreferrer"
+          >
+            <span>
+              <small>{kindOf(href)}</small>
+              {label}
+            </span>
+            <FiArrowUpRight size={20} aria-hidden="true" />
+          </a>
+        ))}
+      </div>
+    </Section>
   );
 };
 

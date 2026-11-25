@@ -1,36 +1,21 @@
-import "../styles.css";
+import Section from "./Section";
 import { stack } from "../data";
 
-function TechStack() {
-  return (
-    <div className="shell">
-      <section id="stack">
-          <div className="sec-head reveal">
-            <span className='sec-label'>Tech Stack</span>
-            <span className="sec-line"></span>
-          </div>
-          <div className="stack-grid reveal">
-            {stack.map((col, i) => (
-              <div
-                className="stack-col reveal"
-                key={col.heading}
-                style={{ transitionDelay: `${i * 60}ms` }}
-              >
-                <span className="stack-head">{col.heading}</span>
-
-                <div className="stack-pills">
-                  {col.pills.map(({ name }) => (
-                    <span className="pill" key={name}>
-                      {name}
-                    </span>
-                  ))}
-                </div>
-              </div>
+const TechStack = () => (
+  <Section id="stack" index="03" label="Tech stack">
+    <dl className="stack stagger">
+      {stack.map((col) => (
+        <div key={col.heading}>
+          <dt>{col.heading}</dt>
+          <dd>
+            {col.pills.map(({ name }) => (
+              <span key={name}>{name}</span>
             ))}
-          </div>
-      </section>
-    </div>
-  );
-}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </Section>
+);
 
 export default TechStack;
