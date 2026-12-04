@@ -159,7 +159,7 @@ export const projects = [
     stack: ["React", "FastAPI", "PyTorch (CLIP)", "SQLite", "Tailwind CSS"],
     tag: "Sustainability Platform",
     year: "2026",
-    link: "https://main.d1cxpw7q8iu6oo.amplifyapp.com/",
+    link: "https://github.com/MokshManral/EcoCycle",
     image: "/projects/ecocycle.jpg",
   },
   {
