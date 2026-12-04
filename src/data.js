@@ -138,7 +138,7 @@ export const projects = [
   {
     title: "ShopFlow Analytics",
     desc: "An end-to-end e-commerce data engineering project using the Brazilian Olist dataset. Implements data ingestion, profiling, validation, and Bronze, Silver, and Gold transformations to create analytics-ready datasets.",
-    stack: ["Python", "Pandas", "SQL", "ETL", "Medallion Architecture"],
+    stack: ["Python", "Pandas", "ETL", "Medallion Architecture"],
     tag: "Data Engineering",
     year: "2026",
     link: "https://github.com/MokshManral/ShopFlow",
@@ -147,7 +147,7 @@ export const projects = [
   {
     title: "TailorCV",
     desc: "An AI-powered resume tailoring platform that analyzes resumes against job descriptions, identifies matching and missing keywords, generates improvement suggestions, and helps users create role-specific resumes.",
-    stack: ["React", "FastAPI", "Gemini API", "Python", "Tailwind CSS"],
+    stack: ["React", "FastAPI", "PostgreSQL", "Gemini API", "Tailwind CSS"],
     tag: "AI Full Stack Product",
     year: "2026",
     link: "https://tailor-cv-jet.vercel.app/",
@@ -155,8 +155,8 @@ export const projects = [
   },
   {
     title: "EcoCycle",
-    desc: "A smart waste management platform focused on waste segregation, recycling recommendations, e-waste management, and streamlined waste collection workflows.",
-    stack: ["React", "FastAPI", "Python", "Firebase", "AWS", "Tailwind CSS"],
+    desc: "A waste segregation and pickup platform. Citizens photograph an item and an on-device CLIP model classifies it with disposal guidance; collectors accept pickups and confirm handover with a one-time code, and citizens earn EcoPoints.",
+    stack: ["React", "FastAPI", "PyTorch (CLIP)", "SQLite", "Tailwind CSS"],
     tag: "Sustainability Platform",
     year: "2026",
     link: "https://main.d1cxpw7q8iu6oo.amplifyapp.com/",
@@ -164,15 +164,8 @@ export const projects = [
   },
   {
     title: "SupportSphere",
-    desc: "A role-based customer support and ticket management platform designed to streamline customer query handling. It enables admins to manage support operations, assign tickets to employees, track issue status, and monitor resolution workflows.",
-    stack: [
-      "React",
-      "FastAPI",
-      "PostgreSQL",
-      "SQLAlchemy",
-      "JWT",
-      "Tailwind CSS",
-    ],
+    desc: "A role-based help desk platform. Customers raise tickets, employees reply and resolve them with internal notes, and admins assign tickets, set priorities and manage user roles.",
+    stack: ["React", "Supabase", "PostgreSQL", "Row-Level Security", "Tailwind CSS"],
     tag: "Full Stack Product",
     year: "2026",
     link: "https://support-sphere-wine.vercel.app/",
